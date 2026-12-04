@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ম'বাইল ফোন ঘোষণা</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly teacher at the gate — warm, clear, no pressure.
+   IDEA: the paper token slip a school hands out at an event desk.
+   PICTURE: the form itself, one calm column of numbered cards.
+   COLOUR and TYPE: maroon school band, marigold freshers accent, white paper; Noto Sans Bengali.
+   LAYOUT: maroon header with the event name, then cards, sticky-free, phone-first. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1ea,#17110f);--card:light-dark(#fff,#241b18);--ink:light-dark(#22181a,#f3ebe6);--mute:light-dark(#6d5f5c,#b9aaa4);--line:light-dark(#e6dbd2,#3a2d29);--brand:#7a1430;--brand2:light-dark(#7a1430,#e7889e);--gold:#f2a516;--ok:light-dark(#1e7a3c,#6fd28f);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--brand);color:#fff;padding:28px max(5vw,18px) 64px;position:relative;overflow:hidden}
+.hero svg.garl{position:absolute;inset:auto 0 0 0;width:100%;height:46px}
+.hero .wrap{max-width:640px;margin:0 auto;position:relative}
+.school{font-weight:600;font-size:15px;opacity:.9;margin:0}
+.hero h1{font-size:clamp(28px,6vw,40px);line-height:1.15;margin:6px 0 10px;font-weight:800;text-wrap:balance}
+.hero p{margin:0 0 16px;opacity:.95;max-width:52ch}
+.listen{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#2b1700;border:0;border-radius:999px;padding:10px 20px 10px 12px;font:600 16px "Noto Sans Bengali",sans-serif;cursor:pointer;min-height:48px}
+.auto{display:inline-flex;align-items:center;gap:8px;margin-left:14px;font-size:15px;cursor:pointer;min-height:44px}.auto input{width:20px;height:20px;accent-color:var(--gold)}
+.listen .ic{width:30px;height:30px;border-radius:50%;background:#2b1700;color:var(--gold);display:grid;place-items:center}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <p class="school">প্ৰস্তুতি ইণ্টিগ্ৰেটেড একাডেমী, নগাঁও</p>
+    <h1>ফ্ৰেচাৰ্ছ আৰু ফাউণ্ডেশ্যন প্ৰ'গ্ৰাম — ম'বাইল ফোন ঘোষণা প্ৰপত্ৰ</h1>
+    <p>সন্মানীয় অভিভাৱক, সকলোৰে সুৰক্ষা আৰু শৃংখলাৰ বাবে এই প্ৰপত্ৰখন সঁচা তথ্যৰে পূৰণ কৰক। তললৈ নামি গ'লে প্ৰতিটো প্ৰশ্ন নিজে নিজে পঢ়ি শুনোৱা হ'ব; <b>শুনক</b> বুটামত টিপিও শুনিব পাৰে।</p>
+    <button class="listen" type="button" data-say="intro"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></span><span class="lbl">আৰম্ভ কৰক — কণ্ঠ শুনক</span></button>
+    <label class="auto"><input type="checkbox" id="auto" checked> স্বয়ংক্ৰিয় কণ্ঠ</label>
+  </div>
+  <svg class="garl" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 46V20Q50 44 100 20T200 20T300 20T400 20V46Z" fill="var(--bg)"/>
+    <g fill="#f2a516"><circle cx="50" cy="26" r="5"/><circle cx="150" cy="26" r="5"/><circle cx="250" cy="26" r="5"/><circle cx="350" cy="26" r="5"/></g>
+    <g fill="#ffd36b"><circle cx="100" cy="16" r="3.5"/><circle cx="200" cy="16" r="3.5"/><circle cx="300" cy="16" r="3.5"/></g>
+  </svg>
+</header>
+
+<style>
+main{max-width:640px;margin:-28px auto 0;padding:0 14px 48px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px;margin-bottom:14px;box-shadow:0 2px 0 var(--line)}
+.card.hide{display:none}
+.qh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.q{font-weight:600;font-size:18px;line-height:1.45;margin:0}
+.req{color:var(--bad)}
+.say{flex:none;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--brand2);color:var(--brand2);background:transparent;border-radius:999px;padding:6px 12px;font:600 14px "Noto Sans Bengali",sans-serif;cursor:pointer;min-height:40px}
+.say.on,.listen.on{outline:3px solid var(--gold);outline-offset:2px}
+.hint{color:var(--mute);font-size:14px;margin:-4px 0 10px}
+label.f{display:block;font-size:15px;color:var(--mute);margin:10px 0 4px}
+input[type=text],input[type=tel],select,textarea{width:100%;font:16px "Noto Sans Bengali",sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--line);padding:10px 2px;border-radius:0;min-height:46px}
+textarea{resize:vertical;min-height:70px}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--brand2)}
+select option{color:#000}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:48px}
+.opt input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.opt:has(input:checked){border-color:var(--brand2);background:light-dark(#fbeef1,#33201f)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+.err{color:var(--bad);font-size:14px;margin:8px 0 0;display:none}
+.card.bad{border-color:var(--bad)}.card.bad .err{display:block}
+.warn{background:light-dark(#fff4dc,#3a2a10);border-left:4px solid var(--gold);padding:10px 12px;border-radius:8px;margin:0 0 10px;font-size:15px}
+.decl{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.decl input{width:24px;height:24px;margin-top:3px;accent-color:var(--brand);flex:none}
+.go{width:100%;background:var(--brand);color:#fff;border:0;border-radius:14px;padding:14px;font:800 19px "Noto Sans Bengali",sans-serif;cursor:pointer;min-height:56px}
+.go:disabled{opacity:.6}
+.foot{text-align:center;color:var(--mute);font-size:13px;margin-top:14px}
+button:focus-visible,.opt:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+<main>
+<form id="f" novalidate>
+
+  <section class="card" data-k="name">
+    <div class="qh"><p class="q">১. ছাত্ৰ/ছাত্ৰীৰ সম্পূৰ্ণ নাম <span class="req">*</span></p><button class="say" type="button" data-say="name">শুনক</button></div>
+    <input type="text" id="name" autocomplete="name" placeholder="যেনে: ৰাহুল দাস">
+    <p class="err">ছাত্ৰ/ছাত্ৰীৰ নামটো লিখক।</p>
+  </section>
+
+  <section class="card" data-k="cls">
+    <div class="qh"><p class="q">২. ছাত্ৰ/ছাত্ৰীৰ শ্ৰেণী <span class="req">*</span></p><button class="say" type="button" data-say="cls">শুনক</button></div>
+    <div class="opts" id="cls">
+      <label class="opt"><input type="radio" name="cls" value="একাদশ শ্ৰেণী">একাদশ শ্ৰেণী (Class XI)</label>
+      <label class="opt"><input type="radio" name="cls" value="দ্বাদশ শ্ৰেণী">দ্বাদশ শ্ৰেণী (Class XII)</label>
+    </div>
+    <p class="err">এটা বাছি লওক।</p>
+  </section>
+
+  <section class="card" data-k="roll">
+    <div class="qh"><p class="q">৩. ছাত্ৰ/ছাত্ৰীৰ ৰোল / পঞ্জীয়ন নম্বৰ</p><button class="say" type="button" data-say="roll">শুনক</button></div>
+    <input type="text" id="roll" placeholder="নাথাকিলে খালী ৰাখক">
+  </section>
+
+  <section class="card" data-k="guardian">
+    <div class="qh"><p class="q">৪. অভিভাৱকৰ নাম আৰু ম'বাইল নম্বৰ <span class="req">*</span></p><button class="say" type="button" data-say="guardian">শুনক</button></div>
+    <div class="two">
+      <div><label class="f" for="gname">অভিভাৱকৰ নাম</label><input type="text" id="gname"></div>
+      <div><label class="f" for="gphone">ম'বাইল নম্বৰ (১০ টা অংক)</label><input type="tel" id="gphone" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX"></div>
+    </div>
+    <p class="err">অভিভাৱকৰ নাম আৰু শুদ্ধ ১০ অংকৰ নম্বৰ লিখক।</p>
+  </section>
+
+  <section class="card" data-k="brought">
+    <div class="qh"><p class="q">৫. আজি ছাত্ৰ/ছাত্ৰীজনে ম'বাইল ফোন লৈ আহিছেনে? <span class="req">*</span></p><button class="say" type="button" data-say="brought">শুনক</button></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="brought" value="হয়">হয়, আনিছে</label>
+      <label class="opt"><input type="radio" name="brought" value="নহয়">নহয়, অনা নাই</label>
+    </div>
+    <p class="err">হয় নে নহয় বাছি লওক।</p>
+  </section>
+
+  <section class="card hide" data-k="phone" data-if="brought">
+    <div class="qh"><p class="q">৬. ফোনৰ বিৱৰণ <span class="req">*</span></p><button class="say" type="button" data-say="phone">শুনক</button></div>
+    <label class="f" for="count">কিমানটা ফোন আনিছে?</label>
+    <select id="count"><option value="">বাছি লওক</option><option>১ টা</option><option>২ টা</option><option>২ টাতকৈ বেছি</option></select>
+    <div class="two">
+      <div><label class="f" for="model">কোম্পানী আৰু মডেল</label><input type="text" id="model" placeholder="যেনে: Redmi Note 13"></div>
+      <div><label class="f" for="color">ফোনৰ ৰং</label><input type="text" id="color" placeholder="যেনে: ক'লা"></div>
+    </div>
+    <p class="err">ফোনৰ সংখ্যা আৰু কোম্পানী/মডেল লিখক।</p>
+  </section>
+
+  <section class="card hide" data-k="submitted" data-if="brought">
+    <div class="qh"><p class="q">৭. ফোনটো কৰ্তৃপক্ষৰ ওচৰত জমা দিয়া হৈছেনে? <span class="req">*</span></p><button class="say" type="button" data-say="submitted">শুনক</button></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="submitted" value="হয়, জমা দিয়া হৈছে">হয়, জমা দিয়া হৈছে</label>
+      <label class="opt"><input type="radio" name="submitted" value="নাই, জমা দিয়া হোৱা নাই">নাই, জমা দিয়া হোৱা নাই</label>
+    </div>
+    <p class="err">এটা বাছি লওক।</p>
+  </section>
+
+  <section class="card hide" data-k="whom" data-if="yes">
+    <div class="qh"><p class="q">৮. কাৰ ওচৰত জমা দিয়া হ'ল? <span class="req">*</span></p><button class="say" type="button" data-say="whom">শুনক</button></div>
+    <div class="two">
+      <div><label class="f" for="whom">শিক্ষক / কৰ্মচাৰীৰ নাম</label><input type="text" id="whom"></div>
+      <div><label class="f" for="token">টোকেন নম্বৰ (থাকিলে)</label><input type="text" id="token"></div>
+    </div>
+    <p class="err">কাৰ ওচৰত জমা দিয়া হ'ল লিখক।</p>
+  </section>
+
+  <section class="card hide" data-k="notyet" data-if="no">
+    <div class="qh"><p class="q">৮. কিয় জমা দিয়া নাই? <span class="req">*</span></p><button class="say" type="button" data-say="notyet">শুনক</button></div>
+    <p class="warn">অনুগ্ৰহ কৰি এতিয়াই ওচৰৰ শিক্ষকৰ ওচৰত ফোনটো জমা দিয়ক।</p>
+    <textarea id="reason" placeholder="চমুকৈ কাৰণটো লিখক"></textarea>
+    <p class="err">কাৰণটো লিখক।</p>
+  </section>
+
+  <section class="card" data-k="declare">
+    <div class="qh"><p class="q">ঘোষণা <span class="req">*</span></p><button class="say" type="button" data-say="declare">শুনক</button></div>
+    <label class="decl"><input type="checkbox" id="ok"><span>মই ঘোষণা কৰিছো যে ওপৰত দিয়া সকলো তথ্য সঁচা। মিছা তথ্য দিলে প্ৰতিষ্ঠানৰ নিয়ম অনুসৰি ব্যৱস্থা লোৱা হ'ব।</span></label>
+    <p class="err">ঘোষণাত টিক চিহ্ন দিয়ক।</p>
+  </section>
+
+  <button class="go" id="go" type="submit">জমা দিয়ক</button>
+  <p class="foot" id="foot"></p>
+</form>
+</main>
+
+<style>
+.done{display:none;max-width:560px;margin:-28px auto 40px;padding:0 14px;position:relative}
+.slip{background:var(--card);border:2px dashed var(--brand2);border-radius:18px;padding:26px 20px;text-align:center}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:0 auto 10px}
+.slip h2{margin:0 0 6px;font-size:26px}
+.rc{font:800 clamp(34px,10vw,52px)/1.1 "Noto Sans Bengali",sans-serif;letter-spacing:.04em;color:var(--brand2);margin:12px 0}
+.slip .who{font-size:18px;font-weight:600;margin:0}
+.slip .st{margin:8px 0 0;font-weight:600}
+.again{margin-top:18px;background:transparent;border:1.5px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 16px;font:600 15px "Noto Sans Bengali",sans-serif;cursor:pointer;min-height:44px}
+</style>
+<section class="done" id="done" aria-live="polite">
+  <div class="slip">
+    <div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2>ধন্যবাদ! তথ্য জমা হ'ল</h2>
+    <p>এই ৰচিদ নম্বৰটো শিক্ষকক দেখুৱাব</p>
+    <div class="rc" id="rc">PIA-0000</div>
+    <p class="who" id="who"></p>
+    <p class="st" id="st"></p>
+    <p class="foot" id="pv"></p>
+    <button class="again" type="button" id="again">আন এজন ছাত্ৰ/ছাত্ৰীৰ বাবে নতুন প্ৰপত্ৰ</button>
+  </div>
+</section>
+
+<script>
+const CLIPS={};
+</script>
+<script>
+{
+const VT={intro:"নমস্কাৰ! প্ৰস্তুতি ইণ্টিগ্ৰেটেড একাডেমীৰ ফ্ৰেচাৰ্ছ আৰু ফাউণ্ডেশ্যন প্ৰ'গ্ৰামলৈ আপোনাক আন্তৰিক স্বাগতম। অনুষ্ঠানৰ সময়ত সকলোৰে সুৰক্ষা আৰু শৃংখলাৰ বাবে, আপোনাৰ সন্তানৰ ম'বাইল ফোনৰ বিষয়ে এই সৰু প্ৰপত্ৰখন সঁচা তথ্যৰে পূৰণ কৰক।",
+name:"ছাত্ৰ বা ছাত্ৰীৰ সম্পূৰ্ণ নাম লিখক।",cls:"ছাত্ৰ বা ছাত্ৰীজন কোন শ্ৰেণীৰ? একাদশ নে দ্বাদশ, বাছি লওক।",
+roll:"ছাত্ৰ বা ছাত্ৰীৰ ৰোল নম্বৰ বা পঞ্জীয়ন নম্বৰ থাকিলে লিখক। নাথাকিলে খালী ৰাখিব পাৰে।",guardian:"অভিভাৱক হিচাপে আপোনাৰ নাম আৰু ম'বাইল নম্বৰ লিখক।",
+brought:"আজি ছাত্ৰ বা ছাত্ৰীজনে লগত ম'বাইল ফোন লৈ আহিছেনে? হয় নে নহয়, বাছি লওক।",phone:"কিমানটা ফোন আনিছে, আৰু ফোনটোৰ কোম্পানী, মডেল আৰু ৰং লিখক।",
+submitted:"ফোনটো কৰ্তৃপক্ষৰ ওচৰত জমা দিয়া হৈছেনে? অনুগ্ৰহ কৰি সঁচা তথ্য দিয়ক।",whom:"কাৰ ওচৰত জমা দিয়া হ'ল, সেই শিক্ষক বা কৰ্মচাৰীৰ নাম লিখক। টোকেন নম্বৰ পাইছে যদি সেইটোও লিখক।",
+notyet:"অনুগ্ৰহ কৰি এতিয়াই ওচৰৰ শিক্ষকৰ ওচৰত ফোনটো জমা দিয়ক। কিয় এতিয়ালৈকে জমা দিয়া নাই, চমুকৈ লিখক।",
+declare:"শেষত, ঘোষণাটো পঢ়ি টিক চিহ্ন দিয়ক, তাৰ পিছত জমা দিয়ক বুটামত টিপক।",
+thanks:"ধন্যবাদ! আপোনাৰ তথ্য জমা হ'ল। স্ক্ৰীণত দেখুওৱা ৰচিদ নম্বৰটো শিক্ষকক দেখুৱাব। অনুষ্ঠানটো উপভোগ কৰক!"};
+const YES='হয়, জমা দিয়া হৈছে', NO='নাই, জমা দিয়া হোৱা নাই';
+const GAP=10000;   // 10-second gap between automatic voices
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const API='https://script.google.com/macros/s/AKfycbyx3uBkJ5Xi-jt2AKV-cXDrcfgjReQkSevTNCDFfeVrAhjIW7-jnIv_bO7Z28eUi_bHfQ/exec';
+const GAS=true;
+const audio=new Audio();
+let curBtn=null, playing=false, lastEnd=-1e9, unlocked=false, heard={};
+
+/* ---------- voice ---------- */
+function mark(b){$$('.say.on,.listen.on').forEach(x=>x.classList.remove('on'));curBtn=b;if(b)b.classList.add('on');}
+function ended(){playing=false;lastEnd=Date.now();mark(null);}
+audio.onended=ended; audio.onerror=ended;
+function say(k,btn){
+  stop(); mark(btn); playing=true; heard[k]=1;
+  if(CLIPS[k]){playClip(k);return;}
+  if(GAS){load(k,()=>{if(curK===k)CLIPS[k]?playClip(k):fallback(k)});curK=k;return;}
+  fallback(k);
+}
+let curK=null; const waiting={};
+function playClip(k){curK=null;audio.src='data:audio/mpeg;base64,'+CLIPS[k];audio.play().catch(()=>fallback(k));}
+function load(k,cb){
+  if(CLIPS[k]){cb&&cb();return}
+  if(waiting[k]){if(cb)waiting[k].push(cb);return}
+  waiting[k]=cb?[cb]:[];
+  const fin=()=>{const w=waiting[k];delete waiting[k];w.forEach(f=>f())};
+  fetch(API+'?a=audio&k='+k,{credentials:'omit'}).then(r=>r.json()).then(j=>{if(j&&j.b64)CLIPS[k]=j.b64;fin()}).catch(fin);
+}
+if(GAS){const order=Object.keys(VT);let i=0;const next=()=>{if(i<order.length)load(order[i++],next)};next();}
+function fallback(k){curK=null;
+  const ss=window.speechSynthesis; if(!ss){ended();return;}
+  const u=new SpeechSynthesisUtterance(VT[k]); const vs=ss.getVoices();
+  const v=vs.find(x=>/^as/i.test(x.lang))||vs.find(x=>/^bn/i.test(x.lang));
+  if(v){u.voice=v;u.lang=v.lang}else u.lang='as-IN';
+  u.rate=.9; u.onend=ended; u.onerror=ended; ss.speak(u);
+}
+function stop(){curK=null;audio.pause();try{speechSynthesis.cancel()}catch(e){}if(playing)lastEnd=Date.now();playing=false;mark(null);}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-say]'); if(!b)return;
+  if(curBtn===b){stop();return;}
+  say(b.dataset.say,b);
+});
+
+/* Browsers allow sound only after the first touch; that touch also starts the welcome. */
+function unlock(e){
+  if(unlocked)return; unlocked=true;
+  if(!e.target.closest('[data-say]')&&$('#auto').checked&&!heard.intro) say('intro',$('.listen'));
+}
+document.addEventListener('pointerdown',unlock,true);
+document.addEventListener('keydown',unlock,true);
+
+/* Auto-read the question the guardian has scrolled to, keeping a 10 s gap. */
+function inView(el){const r=el.getBoundingClientRect(),H=innerHeight;return r.top<H*0.62&&r.bottom>H*0.3;}
+setInterval(()=>{
+  if(!unlocked||playing||!$('#auto').checked||Date.now()-lastEnd<GAP)return;
+  if($('#done').style.display==='block')return;
+  const c=$$('.card:not(.hide)').find(c=>!heard[c.dataset.k]&&inView(c));
+  if(c)say(c.dataset.k,c.querySelector('.say'));
+},400);
+$('#auto').addEventListener('change',e=>{if(!e.target.checked)stop();});
+
+/* ---------- conditional questions ---------- */
+const val=n=>{const r=$(`input[name="${n}"]:checked`);return r?r.value:''};
+function show(k,on){const c=$(`[data-k="${k}"]`);c.classList.toggle('hide',!on);if(!on)c.classList.remove('bad');}
+function sync(){
+  const br=val('brought')==='হয়', sub=val('submitted');
+  show('phone',br);show('submitted',br);show('whom',br&&sub===YES);show('notyet',br&&sub===NO);
+}
+document.addEventListener('change',e=>{
+  if(e.target.name==='brought'||e.target.name==='submitted')sync();
+  const c=e.target.closest('.card'); if(c)c.classList.remove('bad');
+});
+document.addEventListener('input',e=>{const c=e.target.closest('.card');if(c)c.classList.remove('bad');
+  if(e.target.id==='gphone')e.target.value=e.target.value.replace(/\D/g,'').slice(0,10);});
+
+/* ---------- validate + submit ---------- */
+const t=id=>$('#'+id).value.trim();
+function check(){
+  const br=val('brought'), sub=val('submitted');
+  const rules={name:t('name').length>1,cls:!!val('cls'),guardian:t('gname').length>1&&/^[6-9]\d{9}$/.test(t('gphone')),
+    brought:!!br,phone:br!=='হয়'||!!(t('count')&&t('model')),submitted:br!=='হয়'||!!sub,
+    whom:!(br==='হয়'&&sub===YES)||t('whom').length>1,notyet:!(br==='হয়'&&sub===NO)||t('reason').length>1,
+    declare:$('#ok').checked};
+  let first=null;
+  for(const k in rules){const c=$(`[data-k="${k}"]`);c.classList.toggle('bad',!rules[k]);if(!rules[k]&&!first)first=c;}
+  if(first){first.scrollIntoView({behavior:'smooth',block:'center'});return false}
+  return true;
+}
+function data(){
+  const br=val('brought')==='হয়', sub=val('submitted');
+  return {name:t('name'),cls:val('cls'),roll:t('roll'),gname:t('gname'),gphone:t('gphone'),brought:val('brought'),
+    count:br?t('count'):'',model:br?t('model'):'',color:br?t('color'):'',submitted:br?sub:'',
+    whom:br&&sub===YES?t('whom'):'',token:br&&sub===YES?t('token'):'',reason:br&&sub===NO?t('reason'):''};
+}
+function done(d,receipt,preview){
+  $('#f').style.display='none';$('#done').style.display='block';
+  $('#rc').textContent=receipt;$('#who').textContent=d.name+' · '+d.cls;
+  const st=$('#st');
+  if(d.brought==='নহয়'){st.textContent='ফোন অনা নাই';st.style.color='var(--ok)'}
+  else if(d.submitted===YES){st.textContent='ফোন জমা দিয়া হৈছে';st.style.color='var(--ok)'}
+  else{st.textContent='ফোন জমা দিয়া হোৱা নাই — এতিয়াই জমা দিয়ক';st.style.color='var(--bad)'}
+  $('#pv').textContent=preview?'প্ৰিভিউ: এই পৃষ্ঠাত তথ্য Google Sheet-লৈ পঠিওৱা নহয়।':'';
+  window.scrollTo(0,0); say('thanks',null);
+}
+$('#f').addEventListener('submit',e=>{
+  e.preventDefault(); if(!check())return;
+  const d=data(), go=$('#go'); go.disabled=true; go.textContent='জমা হৈ আছে…';
+  const fail=()=>{go.disabled=false;go.textContent='জমা দিয়ক';$('#foot').textContent='জমা দিব পৰা নগ\'ল। ইণ্টাৰনেট চাই আকৌ চেষ্টা কৰক।';$('#foot').style.color='var(--bad)'};
+  fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+    .then(r=>r.json()).then(r=>{if(r&&r.ok)done(d,r.receipt,false);else fail()}).catch(fail);
+});
+$('#again').addEventListener('click',()=>{
+  stop();$('#f').reset();$('#auto').checked=true;heard={intro:1};sync();$$('.card.bad').forEach(c=>c.classList.remove('bad'));
+  const go=$('#go');go.disabled=false;go.textContent='জমা দিয়ক';$('#foot').textContent='';
+  $('#done').style.display='none';$('#f').style.display='block';window.scrollTo(0,0);lastEnd=Date.now()-GAP+1500;
+});
+}
+</script>
+
+</body>
+</html>
